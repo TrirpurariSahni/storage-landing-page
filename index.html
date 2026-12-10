@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Storage Controls</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <!-- Live Storage Controls Only -->
+  <main class="section">
+    <h2>Live Storage Controls</h2>
+    <div class="grid">
+      <!-- 1. LocalStorage Demo (Name + Password) -->
+      <div class="card">
+        <h3>LocalStorage</h3>
+        <input type="text" id="nameInput" placeholder="Enter your name" />
+        <input type="password" id="passwordInput" placeholder="Enter your password" />
+        <div class="btn-row">
+          <button id="saveLocalBtn" class="btn btn-primary">Save</button>
+          <button id="clearLocalBtn" class="btn btn-danger">Clear</button>
+        </div>
+        <p class="status" id="localStatus">Saved Name: None | Password: None</p>
+      </div>
+
+      <!-- 2. SessionStorage Demo -->
+      <div class="card">
+        <h3>SessionStorage (Tab Note)</h3>
+        <input type="text" id="sessionNoteInput" placeholder="Type a temporary note..." />
+        <p class="status" id="sessionStatus">Auto-saved for this tab only.</p>
+      </div>
+
+      <!-- 3. Cache API Demo -->
+      <div class="card">
+        <h3>Cache API</h3>
+        <div class="btn-row">
+          <button id="saveCacheBtn" class="btn btn-primary">Save</button>
+          <button id="readCacheBtn" class="btn btn-outline">Read</button>
+          <button id="clearCacheBtn" class="btn btn-danger">Clear</button>
+        </div>
+        <p class="status" id="cacheStatus">Click Save to store data in Cache.</p>
+      </div>
+
+      <!-- 4. Cookies Demo -->
+      <div class="card">
+        <h3>Cookies</h3>
+        <div class="btn-row">
+          <button id="setCookieBtn" class="btn btn-primary">Set</button>
+          <button id="checkCookieBtn" class="btn btn-outline">Check</button>
+          <button id="deleteCookieBtn" class="btn btn-danger">Delete</button>
+        </div>
+        <p class="status" id="cookieStatus">Cookie Status: Checking...</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
