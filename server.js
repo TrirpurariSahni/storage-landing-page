@@ -2,39 +2,37 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-const mimeTypes = {
-  ".html": "text/html",
-  ".css": "text/css",
-  ".js": "application/javascript",
+// Explicit static file paths so Vercel bundles them with server.js
+const routes = {
+  "/": { file: path.join(__dirname, "index.html"), type: "text/html" },
+  "/index.html": { file: path.join(__dirname, "index.html"), type: "text/html" },
+  "/style.css": { file: path.join(__dirname, "style.css"), type: "text/css" },
+  "/script.js": { file: path.join(__dirname, "script.js"), type: "application/javascript" },
 };
 
 const server = http.createServer((req, res) => {
   const cleanUrl = (req.url || "/").split("?")[0];
-  const relPath = cleanUrl === "/" ? "index.html" : cleanUrl.replace(/^\/+/, "");
-  const filePath = path.resolve(__dirname, relPath);
+  const route = routes[cleanUrl];
 
-  if (!filePath.startsWith(__dirname + path.sep)) {
-    res.writeHead(403, { "Content-Type": "text/plain" });
-    res.end("Forbidden");
+  if (!route) {
+    res.writeHead(404, { "Content-Type": "text/plain" });
+    res.end("Not Found");
     return;
   }
 
-  fs.readFile(filePath, (err, content) => {
+  fs.readFile(route.file, (err, content) => {
     if (err) {
-      res.writeHead(404, { "Content-Type": "text/plain" });
-      res.end("Not Found");
+      res.writeHead(500, { "Content-Type": "text/plain" });
+      res.end("Server Error");
       return;
     }
 
-    const ext = path.extname(filePath);
-    const headers = {
-      "Content-Type": mimeTypes[ext] || "text/plain",
+    res.writeHead(200, {
+      "Content-Type": route.type,
       "Cache-Control": "no-store",
-    };
-
-    res.writeHead(200, headers);
+    });
     res.end(content);
   });
 });
